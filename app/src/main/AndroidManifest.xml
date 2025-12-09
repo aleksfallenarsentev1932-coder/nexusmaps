@@ -2,18 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.example.nexus">
-
-
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
-
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-
-
-    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"
+    <uses-permission
+        android:name="android.permission.ACCESS_MEDIA_LOCATION"
         android:maxSdkVersion="29" />
-
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -28,12 +25,17 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Nexus"
-        android:requestLegacyExternalStorage="true"
         tools:targetApi="31">
 
+        <activity android:name=".MoscowActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".TenActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -45,61 +47,42 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-
         <activity
             android:name=".LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-
         <activity
             android:name=".NineActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".ActivityEight"
             android:exported="false" />
-
-
         <activity
             android:name=".SeventhActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".SixActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".ThirdActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".FourthActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".FiveActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".SecondActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
     </application>
 
 </manifest>

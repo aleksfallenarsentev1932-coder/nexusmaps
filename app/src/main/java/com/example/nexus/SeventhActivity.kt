@@ -19,6 +19,7 @@ class SeventhActivity : AppCompatActivity() {
     private lateinit var checkoutButton: Button
     private lateinit var emptyCartText: TextView
 
+
     @SuppressLint("MissingInflatedId", "SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +49,7 @@ class SeventhActivity : AppCompatActivity() {
             CartManager.clearCart()
             setupRecyclerView()
             updateTotalPrice()
+
         }
 
 
@@ -58,6 +60,8 @@ class SeventhActivity : AppCompatActivity() {
              else {
                 Toast.makeText(this, "Your bag is empty", Toast.LENGTH_SHORT).show()
             }
+            val intent = (Intent(this, TenActivity::class.java))
+            startActivity(intent)
         }
     }
 
